@@ -1,0 +1,86 @@
+@font-face { font-family: Lilita; src: url(assets/lilita.woff2); font-display: swap }
+* { box-sizing: border-box }
+html { background: #101124; color: #fff9ed; --gold: #ffcf56 }
+body {
+  margin: 0 auto;
+  width: min(88%, 1080px);
+  font: 17px/1.55 system-ui, sans-serif;
+}
+body::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 100%; z-index: -1;
+  background: url(assets/stars.svg) center top / 1100px auto repeat,
+    radial-gradient(ellipse at 50% 35%, #25214b, transparent 70%);
+}
+a, button { color: inherit; text-decoration: none }
+button { border: none; background: none; cursor: pointer; font: inherit; padding: 0 }
+header, nav, .brand, h2, .play { display: flex; align-items: center }
+header { justify-content: space-between; padding: 27px 0 }
+.brand, h1, h2, .play { font: 400 26px/1.1 Lilita, sans-serif; gap: 12px }
+nav { gap: 32px; font-size: 16px; font-weight: 650 }
+nav a, button:hover, h1 span { color: var(--gold) }
+nav a:hover { text-decoration: underline }
+.intro { text-align: center; padding: clamp(45px, 7vh, 88px) 0 68px }
+h1 { font-size: clamp(49px, 7.2vw, 92px); margin: 0; letter-spacing: -.025em; text-shadow: 0 5px #090a19 }
+p { color: #ccccdf; margin: 16px auto 0; font-size: clamp(16px, 1.55vw, 20px) }
+h2 { font-size: 30px; margin: 0 0 20px }
+.game {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding-right: 52%; aspect-ratio: 2.15; min-height: 300px; gap: 30px;
+  box-shadow: 0 9px 0 #090a18; margin-bottom: 32px;
+}
+.cover, .game::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2 }
+.cover { object-fit: cover; object-position: center 53% }
+.game::after {
+  content: ""; z-index: -1; border-radius: inherit; box-shadow: inset 0 0 0 2px #ffffff35;
+  background: linear-gradient(90deg,#07132cda, #0b19387a 36%, transparent 65%);
+}
+.title { width: 82%; transform: rotate(-4deg) }
+.play { background: var(--gold); color: #151326; padding: 15px 32px; border-radius: 15px; box-shadow: 0 5px #db861e, 0 8px #101124; font-size: 23px }
+.game:hover .play { background: #ffe384; transform: translateY(-2px) }
+:focus-visible { outline: 3px solid white; outline-offset: 6px }
+footer { text-align: center; padding: 24px 0 36px; color: #a29fbb; font-size: 14px }
+dialog { width: min(90%,440px); background: #212141; color: inherit; border: 1px solid #494765; border-radius: 22px; padding: 32px }
+dialog::backdrop { background: #060718cf }
+dialog button { float: right; font-size: 30px; width: 40px }
+@media(max-width:640px) {
+  body { width: 91% }
+  header { padding: 20px 0 }
+  .brand { font-size: 19px; gap: 6px }
+  .brand img { width: 29px }
+  nav { gap: 14px; font-size: 14px }
+  .intro { padding: 34px 0 42px }
+  h1 { font-size: 13vw; line-height: 1 }
+  h1 span { display: block }
+  p { max-width: 330px }
+  h2 { font-size: 25px; margin-bottom: 14px }
+  .game { aspect-ratio: 4/5; padding: 0 0 9%; justify-content: flex-end; gap: 15px }
+  .game::after { background: linear-gradient(transparent 40%,#07132cbb) }
+  .title { width: 78% }
+  .play { font-size: 20px; padding: 12px 26px }
+}
+@font-face { font-family: Barlow; src: url(assets/barlow.woff2); font-style: italic; font-weight: 700; font-display: swap }
+#games { display: grid; gap: 24px; grid-template-columns: repeat(2,minmax(0,1fr)) }
+#games h2 { grid-column: 1/-1; margin: 0 }
+.game { aspect-ratio: 1.48; min-height: 0; gap: 24px; margin: 0; padding-right: 45%; container-type: inline-size }
+.game .cover { object-position: 62% center }
+.title { width: 94% }
+.play { font-size: clamp(16px,7cqw,22px); padding: 0.6em 1.15em; gap: 8px }
+.racing { padding: 0 0 0 45% }
+.racing .cover { object-position: 27% center }
+.racing::after { background: linear-gradient(270deg,#07132cf5,#07132c99 42%,transparent 75%) }
+.race-title { text-transform: uppercase; text-align: center; font: italic 700 16cqw/1 Barlow,sans-serif; text-shadow: 0 3px 3px #07132c }
+.race-title small { display: block; font-size: .46em; letter-spacing: .18em; margin-top: .25em; color: #ffad37 }
+.credit { position: absolute; bottom: 8px; right: 16px; font-size: 10px; text-shadow: 0 1px 3px black }
+@media(max-width: 840px) {
+  #games { grid-template-columns: 1fr; max-width: 600px; margin: auto }
+}
+@media(max-width: 640px) {
+  .game { aspect-ratio: 1.1; padding: 0 0 7%; gap: 12px }
+  .play { font-size: 17px }
+  .title { width: 66% }
+  .racing { justify-content: flex-start; padding: 7% 0 0 }
+  .racing::after { background: linear-gradient(#07132cd9, transparent 64%,#07132c77) }
+  .racing .cover { object-position: left center }
+  .race-title { font-size: 12cqw }
+}
